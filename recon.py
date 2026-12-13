@@ -354,7 +354,7 @@ def fingerprint(host: str, port: int, path: str = "/",
 
 BANNER = r"""
   php2shell recon — CVE-2026-109618/619
-  Author: agrresore (https://github.com/agrresore)
+  Author: ZidanYb (https://github.com/fleajion)
 """
 
 
