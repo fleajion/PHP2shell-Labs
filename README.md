@@ -70,7 +70,7 @@ The Compose files bind HTTP ports to localhost. Use the labs in an isolated envi
 
 ```bash
 git clone https://github.com/fleajion/PHP2shell-Labs.git
-cd php2shell
+cd PHP2shell-Labs
 python3 exploit.py --help
 ```
 
