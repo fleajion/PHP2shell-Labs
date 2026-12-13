@@ -1,3 +1,6 @@
+<img width="311" height="162" alt="image" src="https://github.com/user-attachments/assets/5c55dab0-f0b4-43a5-9493-7fdd6be85468" />
+
+
 # php2shell vulnerabilities (CVE-2026-109618, CVE-2026-109619)
 
 PHP proof of concept for **CVE-2026-109618** / **CVE-2026-109619**.
