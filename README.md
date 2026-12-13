@@ -1,5 +1,4 @@
-<img width="311" height="162" alt="image" src="https://github.com/user-attachments/assets/5c55dab0-f0b4-43a5-9493-7fdd6be85468" />
-
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/6511baab-0ec0-4443-89e6-4d6086a91bb1" />
 
 # php2shell vulnerabilities (CVE-2026-109618, CVE-2026-109619)
 
