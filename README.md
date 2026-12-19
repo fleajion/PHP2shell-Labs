@@ -148,7 +148,8 @@ profiles/            JSON profiles for known PHP builds
 docker/              Minimal PHP lab (port 18110)
 labs/
 ├── wordpress/       WordPress + MariaDB lab (port 18120)
-└── phpmyadmin/      phpMyAdmin + MariaDB lab (port 18130)
+└── phpmyadmin/
+└── laravel/         laravel labs (port 8081)
 ```
 
 ## Adding Profiles
@@ -191,6 +192,13 @@ python3 exploit.py -t http://127.0.0.1:18120/health.php -i
 cd labs/phpmyadmin && docker compose up -d
 # Port 18130 — phpMyAdmin 5.2.2 + MariaDB 11
 python3 exploit.py -t http://127.0.0.1:18130/favicon.ico -i
+```
+
+### laravel
+```bash
+cd labs/laravel && docker compose up -d
+# Port 8081 — laravel 13.48.0 
+python3 exploit.py -t http://127.0.0.1:8081 -i
 ```
 
 > **Note:** This PoC targets PHP's `session.upload_progress` lifecycle. Reachability depends on the SAPI, request routing, configuration, worker reuse, and matching build offsets. The bundled labs do not establish compatibility with every PHP application or deployment.

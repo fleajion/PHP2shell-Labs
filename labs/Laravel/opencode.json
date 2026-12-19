@@ -1,0 +1,15 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "mcp": {
+        "laravel-boost": {
+            "type": "local",
+            "enabled": true,
+            "command": [
+                "wsl.exe",
+                "/opt/php/8.3.35/bin/php",
+                "/mnt/c/Users/DianA/Music/Laravel/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}

@@ -1,0 +1,36 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    entrypoint: ["/usr/local/bin/laravel-entrypoint"]
+    environment:
+      APP_URL: http://localhost:${APP_PORT:-8082}
+      COMPOSER_ALLOW_SUPERUSER: "1"
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/www/html/database/database.sqlite
+    volumes:
+      - ./:/var/www/html
+      - vendor:/var/www/html/vendor
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "php", "-r", "$$connection = @fsockopen('127.0.0.1', 9000); exit($$connection ? 0 : 1);"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+
+  web:
+    build:
+      context: docker/apache
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8082}:80"
+    volumes:
+      - ./:/var/www/html:ro
+    restart: unless-stopped
+
+volumes:
+  vendor:

@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "wsl.exe",
+            "args": [
+                "/opt/php/8.3.35/bin/php",
+                "/mnt/c/Users/DianA/Music/Laravel/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
