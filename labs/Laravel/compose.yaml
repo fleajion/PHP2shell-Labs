@@ -8,10 +8,11 @@ services:
       APP_URL: http://localhost:${APP_PORT:-8082}
       COMPOSER_ALLOW_SUPERUSER: "1"
       DB_CONNECTION: sqlite
-      DB_DATABASE: /var/www/html/database/database.sqlite
+      DB_DATABASE: /var/lib/laravel/database.sqlite
     volumes:
       - ./:/var/www/html
       - vendor:/var/www/html/vendor
+      - sqlite:/var/lib/laravel
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "php", "-r", "$$connection = @fsockopen('127.0.0.1', 9000); exit($$connection ? 0 : 1);"]
@@ -34,3 +35,4 @@ services:
 
 volumes:
   vendor:
+  sqlite:
